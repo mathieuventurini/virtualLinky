@@ -1,0 +1,163 @@
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  background: #fff;
+}
+
+.solo-layout {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.meter-card {
+  width: min(96vw, 1050px);
+}
+
+.meter-visual {
+  position: relative;
+  width: 100%;
+  --lcd-left: 41.2%;
+  --lcd-top: 40.8%;
+  --lcd-width: 16.5%;
+  --lcd-height: 9.7%;
+  --minus-left: 43.3%;
+  --minus-top: 60.9%;
+  --plus-left: 51.6%;
+  --plus-top: 60.9%;
+  --btn-width: 4.8%;
+  --btn-height: 4.25%;
+}
+
+.meter-photo-full {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.meter-lcd-overlay {
+  position: absolute;
+  left: var(--lcd-left);
+  top: var(--lcd-top);
+  width: var(--lcd-width);
+  height: var(--lcd-height);
+}
+
+.lcd {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #e2f84a 0%, #d0ec34 45%, #bedd20 100%);
+  border: 2px solid #44caf0;
+  border-radius: 3px;
+  padding: 0;
+  filter: brightness(1.09) saturate(1.05);
+  box-shadow:
+    0 0 0 1px rgba(30, 190, 245, 0.8),
+    0 0 12px rgba(30, 190, 245, 1),
+    0 0 32px rgba(30, 190, 245, 0.65),
+    0 0 70px rgba(190, 245, 70, 0.38),
+    inset 0 0 14px rgba(255, 255, 210, 0.55);
+}
+
+.lcd-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.lcd-off {
+  background: #000;
+  border-color: #111;
+  filter: brightness(1);
+  box-shadow:
+    0 0 2px rgba(0, 0, 0, 0.8),
+    inset 0 0 4px rgba(0, 0, 0, 0.9);
+}
+
+.lcd-sleep {
+  filter: grayscale(0.5) brightness(0.48);
+  box-shadow:
+    0 0 4px rgba(20, 80, 110, 0.3),
+    inset 0 0 6px rgba(20, 80, 110, 0.2);
+}
+
+.lcd-boot {
+  animation: lcdBootPulse 0.22s steps(2, end) 10;
+}
+
+@keyframes lcdBootPulse {
+  0% {
+    opacity: 0.22;
+    filter: brightness(0.6);
+  }
+  45% {
+    opacity: 1;
+    filter: brightness(1.22);
+  }
+  100% {
+    opacity: 0.92;
+    filter: brightness(0.9);
+  }
+}
+
+.meter-hotspot {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.meter-hotspot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, 0);
+  transition: background 80ms ease-out;
+}
+
+.meter-hotspot.is-pressed::after {
+  background: rgba(0, 0, 0, 0.26);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.meter-hotspot:focus-visible {
+  outline: 2px dashed rgba(19, 72, 49, 0.8);
+  outline-offset: 2px;
+}
+
+.hotspot-minus {
+  left: var(--minus-left);
+  top: var(--minus-top);
+  width: var(--btn-width);
+  height: var(--btn-height);
+}
+
+.hotspot-plus {
+  left: var(--plus-left);
+  top: var(--plus-top);
+  width: var(--btn-width);
+  height: var(--btn-height);
+}
+
+.meter-visual.debug-hitboxes .meter-lcd-overlay {
+  box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.8);
+}
+
+.meter-visual.debug-hitboxes .hotspot-minus,
+.meter-visual.debug-hitboxes .hotspot-plus {
+  box-shadow: inset 0 0 0 2px rgba(0, 128, 255, 0.9);
+  background: rgba(0, 128, 255, 0.15);
+}
